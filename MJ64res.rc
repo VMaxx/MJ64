@@ -14,7 +14,7 @@ IDI_APP_ICON   ICON   "icon.ico"   // the icon that appears on the EXE itself
 IDI_TRAY_ICON  ICON   "icon16.ico"   // the same (or a different) icon for the tray
 
 /* -----------------------------------------------------------------
-   2) String table (optional - Explorer shows this as "File description")
+   2) String table (optional - not shown by Explorer; FileDescription below is)
    ----------------------------------------------------------------- */
 STRINGTABLE 
 BEGIN
@@ -24,9 +24,9 @@ END
 /* -----------------------------------------------------------------
    3) Version information block
       - This is the exact layout the Windows version dialog expects.
-      - The language/codepage pair "040904E4" means:
+      - The language/codepage pair "040904B0" means:
           * 0409 - US English
-          * 04E4 - Unicode (UTF-16)
+          * 04B0 - Unicode (UTF-16, code page 1200) - must match "Translation"
    ----------------------------------------------------------------- */
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION     1,0,0,0
@@ -39,7 +39,7 @@ VS_VERSION_INFO VERSIONINFO
 BEGIN
 	BLOCK "StringFileInfo"
 	BEGIN
-		BLOCK "040904E4"
+		BLOCK "040904B0"
 		BEGIN
 			VALUE "CompanyName",       "Shane Bumpurs"
 			VALUE "LegalCopyright",    "Shane Bumpurs"
